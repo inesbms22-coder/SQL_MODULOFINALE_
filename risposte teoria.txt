@@ -1,0 +1,99 @@
+1. Cosa si intende per database?
+È un archivio organizzato di dati. Come un enorme Excel con più fogli collegati tra loro, dove i dati sono salvati in modo strutturato e non si perdono.
+
+2. Cos'è un DBMS?
+È il software che ti permette di gestire il database crearlo, modificarlo, interrogarlo. MySQL, SQL Server sono esempi di DBMS. In pratica è l'intermediario tra noi e i dati.
+
+3. Clausole SELECT in ordine di esecuzione logica:
+FROM--> Stabilisce da quale tabella prendere i dati
+JOIN--> Collega altre tabelle
+WHERE--> per capire dove andare a cercare, filtra le righe prima di raggruppare
+GROUP BY--> Raggruppa le righe per uno o più campi
+HAVING--> Filtra i gruppi dopo il GROUP BY
+SELECT--> Sceglie quali colonne mostrare
+ORDER BY--> Ordina il risultato
+LIMIT-->Limita il numero di righe restituite
+
+4. GROUP BY — esempio pratico:
+tipo una tabella Ordini:
+OrderID
+Prodotto
+Categoria
+Prezzo
+
+Se voglio sapere il totale venduto per categoria:
+su sql faccio 
+SELECT Categoria, SUM(Prezzo)
+FROM Ordini
+GROUP BY Categoria;
+
+
+Il GROUP BY "raggruppa" tutte le righe con la stessa categoria e ci applica una funzione aggregata come SUM, COUNT, AVG.
+
+5. OLTP vs OLAP:
+OLTP (es. un e-commerce) — schema pensato per operazioni quotidiane veloci: inserire un ordine, aggiornare uno stock. Le tabelle sono normalizzate e ottimizzate per scritture frequenti.
+OLAP (es. un report di vendite annuale) — schema pensato per analisi su grandi quantità di dati storici. Le tabelle sono denormalizzate per rendere le query analitiche più veloci, anche se questo comporta più ridondanza.
+In parole povere: OLTP è per chi usa il sistema tutti i giorni, OLAP è per chi analizza i dati.
+
+6. JOIN vs Subquery:
+Danno lo stesso risultato ma in modo diverso:
+
+JOIN unisce le tabelle e restituisce un result set allargato con colonne di entrambe le tabelle
+Subquery usa il risultato di una query dentro un'altra query, senza necessariamente esporre le colonne della tabella interna
+
+Esempio: "voglio i prodotti venduti in WestEurope"
+
+Con JOIN vedi anche tutte le colonne di Region nel risultato
+Con subquery vedi solo i prodotti, la logica di filtro è nascosta dentro
+
+
+7. DML e DDL:
+DDL (Data Definition Language)-->comandi che definiscono la struttura del database:
+CREATE, ALTER, DROP
+DML (Data Manipulation Language) —> comandi che manipolano i dati dentro le tabelle:
+SELECT, INSERT, UPDATE, DELETE
+DDL è la base mentre dml inserisce all'interno i contenuti
+
+8. Estrarre l'anno da una data:
+sql--> 
+Con YEAR()
+SELECT YEAR(SalesDate) FROM Sales:
+
+
+-- Con EXTRACT
+
+SELECT EXTRACT(YEAR FROM SalesDate) FROM Sales;
+
+
+
+9. AND vs OR:
+
+AND — tutte le condizioni devono essere vere
+
+
+OR — basta che almeno una condizione sia vera
+
+
+
+10. È possibile innestare una query nella clausola SELECT?
+Si, Si chiama subquery restituisce un singolo valore:
+sqlSELECT 
+    ProductName,
+    Price,
+    (SELECT AVG(Price) FROM Sales) AS MediaGenerale
+FROM Sales;
+
+Per ogni riga mostra il prezzo del prodotto e la media generale di tutti i prezzi.
+
+11. OR vs IN:
+Fanno la stessa cosa ma:
+
+OR lo usi quando hai poche condizioni o condizioni su colonne diverse
+
+IN è più pulito quando hai molti valori (stessa cosa ma più leggibile)
+
+
+12. BETWEEN include gli estremi?
+Si, gli estremi sono inclusi:
+WHERE Prezzo BETWEEN 120 AND 330
+include sia 120 che 330
